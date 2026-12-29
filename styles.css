@@ -1688,3 +1688,9 @@ html.has-lightbox body {
   }
 }
 
+/* Hide Netlify-injected badge iframes */
+iframe#nl-badge-frame,
+iframe#nl-hud-frame {
+  display: none !important;
+}
+
