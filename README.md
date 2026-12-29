@@ -13,8 +13,9 @@ No framework, no build step, no external fonts, scripts, or CDNs. Everything is 
 | `app.js` | Collection filtering with live count, lightbox (images + video, keyboard, prev/next), copy-mint button. |
 | `CNAME` | Custom domain for GitHub Pages (`mdinu.modelnet.one`). |
 | `.nojekyll` | Tells GitHub Pages to serve the files as-is, without Jekyll processing. |
-| `assets/img/` | Gallery artwork, clip posters, and the Dinu portrait (`dinu-official.jpg`). |
+| `assets/img/` | Gallery artwork, clip posters, Great Work daily panel WebPs (`assets/img/great-work/`), and the Dinu portrait (`dinu-official.jpg`). |
 | `assets/video/` | H.264 MP4 clips used by the lightbox. |
+| `import/great-work.json` | Source metadata for the 55 dated Great Work panels (No. 016–070): titles, captions, dates, files, and X source URLs. |
 
 ## Local preview
 
@@ -41,17 +42,19 @@ The site also works on any static host (Netlify, Cloudflare Pages, S3 + CloudFro
 Pieces live directly in `index.html` inside `<div class="gallery" id="gallery">`. The filter, visible count, and lightbox all read from the markup, so adding a card is the only required change.
 
 1. **Add the media.**
-   - Image: put a WebP (or other browser-supported image) in `assets/img/`.
+   - Image: put a WebP (or other browser-supported image) in `assets/img/`. Great Work daily panel WebPs live in `assets/img/great-work/`.
    - Video: put an H.264 `.mp4` in `assets/video/` and a poster image in `assets/img/`. Keep the poster's aspect ratio close to the video's.
 2. **Copy an existing `<article class="piece">`** block and paste it after the last one. Update:
-   - `id="piece-016"` (next number; used by anchors and the lightbox)
-   - `data-number="016"` and the visible `No. 016`
-   - `data-collection`: one of `fine-art`, `lore-panels`, `clips`, `archive`
+   - `id="piece-071"` (next number; used by anchors and the lightbox)
+   - `data-number="071"` and the visible `No. 071`
+   - `data-collection`: one of `fine-art`, `lore-panels`, `clips`, `archive`, `great-work`
    - `data-width` / `data-height`: natural pixel dimensions of the **lightbox media** (the image, or the video for clips)
    - `data-media="image"` or `data-media="video"`
    - Visible title (`.piece__trigger`), collection label (`.piece__collection`), `<time>` text and `datetime`, caption (`.piece__caption`), source line (`.piece__source`)
    - The thumbnail/poster `<img>`: `src`, accurate `alt` text, `width`, `height`
    - The `.piece__trigger` link: `href` should point at the image or video file, `data-open-piece` must match the number, and update its `aria-label`
+   - Captions keep their line breaks: newlines in `.piece__caption` render via `white-space: pre-line`.
+   - For an X source, wrap the source text in an anchor inside `.piece__source` (`target="_blank" rel="noopener noreferrer"`); the lightbox reads that `href` and renders the link automatically.
 3. **For a video piece**, also set on the `<article>`:
    - `data-src="assets/video/<name>.mp4"`
    - `data-poster="assets/img/<poster>.webp"`
@@ -60,6 +63,10 @@ Pieces live directly in `index.html` inside `<div class="gallery" id="gallery">`
 5. **Verify:** serve locally, check that the card renders without clipping, the filter shows the right count, and the lightbox opens with prev/next and (for clips) working video controls.
 
 The gallery count and status line update automatically from the number of `.piece` elements. The "Latest" nav link and the hero "Latest piece" button point at `piece-002`; update those (plus the hero figure, `data-open-piece`, and Open Graph copy) when a new piece becomes the latest.
+
+### Great Work daily panels
+
+`import/great-work.json` holds the 55 chronological daily panels (No. 016–070), dated Nov 6 to Dec 29 2026. Original JPGs were moved to `import/originals/` (gitignored); the deployed copies in `assets/img/great-work/` are WebP, max width 900px, quality 80. `import/x-media.json` is local import working data and is gitignored — never commit it or `import/originals/`.
 
 ## Behavior notes
 

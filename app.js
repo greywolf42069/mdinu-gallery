@@ -8,6 +8,7 @@
     'lore-panels': 'Lore Panels',
     clips: 'Clips',
     archive: 'Archive',
+    'great-work': 'Great Work',
   };
 
   const MINT_ADDRESS = 'FTvSPxKyvfPGtySyvsqjPZJDJLd8CnWRQtqttCgHxn5L';
@@ -70,6 +71,7 @@
     const isVideo = piece.dataset.media === 'video';
     const collectionSlug = piece.dataset.collection || '';
     const dateEl = piece.querySelector('.piece__date');
+    const sourceLink = piece.querySelector('.piece__source a');
 
     return {
       number: piece.dataset.number || '',
@@ -78,6 +80,7 @@
       date: dateEl ? dateEl.textContent.trim() : '',
       caption: textOf(piece, '.piece__caption'),
       source: textOf(piece, '.piece__source'),
+      sourceUrl: sourceLink ? sourceLink.getAttribute('href') || '' : '',
       kind: isVideo ? 'video' : 'image',
       src: isVideo ? piece.dataset.src || '' : stageImg ? stageImg.getAttribute('src') || '' : '',
       poster: isVideo ? piece.dataset.poster || '' : '',
@@ -137,7 +140,18 @@
     metaEl.textContent = `${data.collection} · ${data.date}`;
     titleEl.textContent = data.title;
     captionEl.textContent = data.caption;
-    sourceEl.textContent = data.source;
+    sourceEl.replaceChildren();
+    if (data.sourceUrl) {
+      const link = document.createElement('a');
+      link.setAttribute('href', data.sourceUrl);
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = data.source || 'Source on X';
+      link.setAttribute('aria-label', `${link.textContent} for No. ${data.number} (opens in new tab)`);
+      sourceEl.appendChild(link);
+    } else {
+      sourceEl.textContent = data.source;
+    }
   }
 
   function openLightbox(piece, opener) {
