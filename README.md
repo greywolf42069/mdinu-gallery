@@ -1,0 +1,70 @@
+# mdinu.modelnet.one — v1
+
+Static site for **$MDINU — Fine Art Takeovers**: a dark museum vault for the dog, his owner, and a homunculus.
+
+No framework, no build step, no external fonts, scripts, or CDNs. Everything is plain HTML, CSS, and JavaScript, plus the local media in `assets/`.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | All page content: header, hero, collections gallery, about, footer, and the lightbox dialog. |
+| `styles.css` | Theme, layout, gold frames, CSS eclipse mark, responsive rules, reduced-motion support. |
+| `app.js` | Collection filtering with live count, lightbox (images + video, keyboard, prev/next), copy-mint button. |
+| `CNAME` | Custom domain for GitHub Pages (`mdinu.modelnet.one`). |
+| `.nojekyll` | Tells GitHub Pages to serve the files as-is, without Jekyll processing. |
+| `assets/img/` | Gallery artwork, clip posters, and the Dinu portrait (`dinu-official.jpg`). |
+| `assets/video/` | H.264 MP4 clips used by the lightbox. |
+
+## Local preview
+
+From the project root:
+
+```bash
+python3 -m http.server 8080
+```
+
+Open `http://localhost:8080/`. Use a local server rather than opening `index.html` directly so video seeking and the clipboard API behave like production.
+
+## Deploy
+
+Nothing is deployed from this workspace. To publish:
+
+1. Push the contents of this directory (keeping `CNAME`, `.nojekyll`, and `assets/` at the repository root) to the Pages branch of the repository that serves `mdinu.modelnet.one`.
+2. In the DNS zone for `modelnet.one`, keep the `mdinu` record pointed at the static host (for GitHub Pages: a `CNAME` record for `mdinu` → `<user-or-org>.github.io`). Do not change DNS until the files are on the host.
+3. Enable HTTPS for the custom domain once the certificate is issued.
+
+The site also works on any static host (Netlify, Cloudflare Pages, S3 + CloudFront, nginx): upload the same files and point `mdinu.modelnet.one` at it. `CNAME` and `.nojekyll` are ignored by hosts that don't need them.
+
+## Adding a piece
+
+Pieces live directly in `index.html` inside `<div class="gallery" id="gallery">`. The filter, visible count, and lightbox all read from the markup, so adding a card is the only required change.
+
+1. **Add the media.**
+   - Image: put a WebP (or other browser-supported image) in `assets/img/`.
+   - Video: put an H.264 `.mp4` in `assets/video/` and a poster image in `assets/img/`. Keep the poster's aspect ratio close to the video's.
+2. **Copy an existing `<article class="piece">`** block and paste it after the last one. Update:
+   - `id="piece-016"` (next number; used by anchors and the lightbox)
+   - `data-number="016"` and the visible `No. 016`
+   - `data-collection`: one of `fine-art`, `lore-panels`, `clips`, `archive`
+   - `data-width` / `data-height`: natural pixel dimensions of the **lightbox media** (the image, or the video for clips)
+   - `data-media="image"` or `data-media="video"`
+   - Visible title (`.piece__trigger`), collection label (`.piece__collection`), `<time>` text and `datetime`, caption (`.piece__caption`), source line (`.piece__source`)
+   - The thumbnail/poster `<img>`: `src`, accurate `alt` text, `width`, `height`
+   - The `.piece__trigger` link: `href` should point at the image or video file, `data-open-piece` must match the number, and update its `aria-label`
+3. **For a video piece**, also set on the `<article>`:
+   - `data-src="assets/video/<name>.mp4"`
+   - `data-poster="assets/img/<poster>.webp"`
+   - Keep the `.piece__play` badge, and update its duration text and the source line.
+4. **New collection only:** add a `<button class="chip" type="button" data-filter="<slug>" aria-pressed="false">Label</button>` to `.chips` and add the slug → label pair to `COLLECTION_LABELS` at the top of `app.js`.
+5. **Verify:** serve locally, check that the card renders without clipping, the filter shows the right count, and the lightbox opens with prev/next and (for clips) working video controls.
+
+The gallery count and status line update automatically from the number of `.piece` elements. The "Latest" nav link and the hero "Latest piece" button point at `piece-002`; update those (plus the hero figure, `data-open-piece`, and Open Graph copy) when a new piece becomes the latest.
+
+## Behavior notes
+
+- **Lightbox:** native `<dialog>` with `showModal()`, `Esc` to close, `←` / `→` to browse the currently filtered pieces, visible close and prev/next buttons. Arrow keys are left to the video element while its controls are focused so seeking still works.
+- **Filtering:** chips set `aria-pressed`; hidden cards use the `hidden` attribute and drop out of the tab order and the lightbox sequence.
+- **Clipboard:** the mint copy button uses `navigator.clipboard` on secure contexts and falls back to a temporary textarea.
+- **Accessibility:** skip link, descriptive alt text, visible `:focus-visible` rings, semantic landmarks, and `prefers-reduced-motion` handling.
+- **No JS:** all pieces remain readable in the HTML; card titles link directly to the media files.
