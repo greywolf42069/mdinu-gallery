@@ -13,9 +13,10 @@ No framework, no build step, no external fonts, scripts, or CDNs. Everything is 
 | `app.js` | Collection filtering with live count, lightbox (images + video, keyboard, prev/next), copy-mint button. |
 | `CNAME` | Custom domain for GitHub Pages (`mdinu.modelnet.one`). |
 | `.nojekyll` | Tells GitHub Pages to serve the files as-is, without Jekyll processing. |
-| `assets/img/` | Gallery artwork, clip posters, Great Work daily panel WebPs (`assets/img/great-work/`), and the Dinu portrait (`dinu-official.jpg`). |
+| `assets/img/` | Gallery artwork, clip posters, Great Work daily panel WebPs (`assets/img/great-work/`), Glitchcore poster WebPs (`assets/img/glitchcore/`), and the Dinu portrait (`dinu-official.jpg`). |
 | `assets/video/` | H.264 MP4 clips used by the lightbox. |
 | `import/great-work.json` | Source metadata for the 55 dated Great Work panels (No. 016–070): titles, captions, dates, files, and X source URLs. |
+| `import/glitchcore.json` | Source metadata for the 6 chromatic Glitchcore posters (No. 071–076, Dec 24–28 2026): cleaned titles, full tweet captions, dates, files, and X source URLs. |
 
 ## Local preview
 
@@ -42,12 +43,12 @@ The site also works on any static host (Netlify, Cloudflare Pages, S3 + CloudFro
 Pieces live directly in `index.html` inside `<div class="gallery" id="gallery">`. The filter, visible count, and lightbox all read from the markup, so adding a card is the only required change.
 
 1. **Add the media.**
-   - Image: put a WebP (or other browser-supported image) in `assets/img/`. Great Work daily panel WebPs live in `assets/img/great-work/`.
+   - Image: put a WebP (or other browser-supported image) in `assets/img/`. Great Work daily panel WebPs live in `assets/img/great-work/`; Glitchcore poster WebPs live in `assets/img/glitchcore/`.
    - Video: put an H.264 `.mp4` in `assets/video/` and a poster image in `assets/img/`. Keep the poster's aspect ratio close to the video's.
 2. **Copy an existing `<article class="piece">`** block and paste it after the last one. Update:
-   - `id="piece-071"` (next number; used by anchors and the lightbox)
-   - `data-number="071"` and the visible `No. 071`
-   - `data-collection`: one of `fine-art`, `lore-panels`, `clips`, `archive`, `great-work`
+   - `id="piece-077"` (next number; used by anchors and the lightbox)
+   - `data-number="077"` and the visible `No. 077`
+   - `data-collection`: one of `fine-art`, `lore-panels`, `clips`, `archive`, `great-work`, `glitchcore`
    - `data-width` / `data-height`: natural pixel dimensions of the **lightbox media** (the image, or the video for clips)
    - `data-media="image"` or `data-media="video"`
    - Visible title (`.piece__trigger`), collection label (`.piece__collection`), `<time>` text and `datetime`, caption (`.piece__caption`), source line (`.piece__source`)
@@ -67,6 +68,10 @@ The gallery count and status line update automatically from the number of `.piec
 ### Great Work daily panels
 
 `import/great-work.json` holds the 55 chronological daily panels (No. 016–070), dated Nov 6 to Dec 29 2026. Original JPGs were moved to `import/originals/` (gitignored); the deployed copies in `assets/img/great-work/` are WebP, max width 900px, quality 80. `import/x-media.json` is local import working data and is gitignored — never commit it or `import/originals/`.
+
+### Glitchcore posters
+
+`import/glitchcore.json` holds the 6 chronological Glitchcore posters (No. 071–076), dated Dec 24–28 2026. Titles use the Chinese line with emoji removed; captions preserve the full tweet text, including emoji and blank lines. Original JPGs live in `import/originals/glitchcore/` (gitignored); the deployed copies in `assets/img/glitchcore/` are WebP, max width 900px, quality 80. `.beacon-publish.json` and `import/x-media.json` are local state and gitignored — never commit them.
 
 ## Behavior notes
 

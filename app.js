@@ -9,6 +9,7 @@
     clips: 'Clips',
     archive: 'Archive',
     'great-work': 'Great Work',
+    glitchcore: 'Glitchcore',
   };
 
   const MINT_ADDRESS = 'FTvSPxKyvfPGtySyvsqjPZJDJLd8CnWRQtqttCgHxn5L';

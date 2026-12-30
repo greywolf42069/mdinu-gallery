@@ -1688,6 +1688,34 @@ html.has-lightbox body {
   }
 }
 
+@media (max-width: 359px) {
+  .hero {
+    padding-top: 14px;
+  }
+
+  .hero__kicker {
+    margin-bottom: 9px;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    gap: 6px 8px;
+  }
+
+  .hero__title {
+    margin-bottom: 11px;
+    font-size: 1.95rem;
+  }
+
+  .hero__lede {
+    margin-bottom: 15px;
+    font-size: 0.94rem;
+    line-height: 1.58;
+  }
+
+  .hero__actions {
+    gap: 8px;
+  }
+}
+
 /* --------------------------------------------------------------------------
    Reduced motion
    -------------------------------------------------------------------------- */
