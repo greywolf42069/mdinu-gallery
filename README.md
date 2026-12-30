@@ -8,15 +8,30 @@ No framework, no build step, no external fonts, scripts, or CDNs. Everything is 
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | All page content: header, hero, collections gallery, about, footer, and the lightbox dialog. |
-| `styles.css` | Theme, layout, gold frames, CSS eclipse mark, responsive rules, reduced-motion support. |
-| `app.js` | Collection filtering with live count, lightbox (images + video, keyboard, prev/next), copy-mint button. |
+| `index.html` | All page content: header, hero, collections gallery, The Great Work reading mode, The Salon note in About, footer, and the lightbox dialog. |
+| `styles.css` | Theme, layout, gold frames, CSS eclipse mark, reading-mode group headers, responsive rules, reduced-motion support. |
+| `app.js` | Collection filtering with live count and Great Work reading groups, lightbox (images + video, keyboard, prev/next), copy-mint button. |
 | `CNAME` | Custom domain for GitHub Pages (`mdinu.modelnet.one`). |
 | `.nojekyll` | Tells GitHub Pages to serve the files as-is, without Jekyll processing. |
-| `assets/img/` | Gallery artwork, clip posters, Great Work daily panel WebPs (`assets/img/great-work/`), Glitchcore poster WebPs (`assets/img/glitchcore/`), and the Dinu portrait (`dinu-official.jpg`). |
+| `assets/img/` | Gallery artwork, Moving Pictures posters, The Great Work daily panel WebPs (`assets/img/great-work/`), Glitchcore poster WebPs (`assets/img/glitchcore/`), and the Dinu portrait (`dinu-official.jpg`). |
 | `assets/video/` | H.264 MP4 clips used by the lightbox. |
-| `import/great-work.json` | Source metadata for the 55 dated Great Work panels (No. 016–070): titles, captions, dates, files, and X source URLs. |
+| `import/great-work.json` | Source metadata for the 55 dated The Great Work panels (No. 016–070): titles, captions, dates, files, and X source URLs. |
 | `import/glitchcore.json` | Source metadata for the 6 chromatic Glitchcore posters (No. 071–076, Dec 24–28 2026): cleaned titles, full tweet captions, dates, files, and X source URLs. |
+
+## Collections
+
+Internal `data-collection` slugs stay stable; visible display names live in the chip markup and in `COLLECTION_LABELS` at the top of `app.js`. Keep those two lists in sync.
+
+| Slug | Display name | Pieces |
+| --- | --- | --- |
+| `fine-art` | Fine Art Takeovers | 2 (Nos. 001–002) |
+| `lore-panels` | Lore Panels | 7 (Nos. 003–009) |
+| `clips` | Moving Pictures | 4 (Nos. 012–015) |
+| `archive` | The Archive | 2 (Nos. 010–011) |
+| `great-work` | The Great Work | 55 (Nos. 016–070) |
+| `glitchcore` | Glitchcore | 6 (Nos. 071–076) |
+
+The hero intro is fixed copy: "A private collection of paintings, moving pictures and recovered fragments from the world of Dinu. All hung under one eclipse." The About note (`.about__note-title`) is titled **The Salon**.
 
 ## Local preview
 
@@ -43,12 +58,12 @@ The site also works on any static host (Netlify, Cloudflare Pages, S3 + CloudFro
 Pieces live directly in `index.html` inside `<div class="gallery" id="gallery">`. The filter, visible count, and lightbox all read from the markup, so adding a card is the only required change.
 
 1. **Add the media.**
-   - Image: put a WebP (or other browser-supported image) in `assets/img/`. Great Work daily panel WebPs live in `assets/img/great-work/`; Glitchcore poster WebPs live in `assets/img/glitchcore/`.
+   - Image: put a WebP (or other browser-supported image) in `assets/img/`. The Great Work daily panel WebPs live in `assets/img/great-work/`; Glitchcore poster WebPs live in `assets/img/glitchcore/`.
    - Video: put an H.264 `.mp4` in `assets/video/` and a poster image in `assets/img/`. Keep the poster's aspect ratio close to the video's.
 2. **Copy an existing `<article class="piece">`** block and paste it after the last one. Update:
    - `id="piece-077"` (next number; used by anchors and the lightbox)
    - `data-number="077"` and the visible `No. 077`
-   - `data-collection`: one of `fine-art`, `lore-panels`, `clips`, `archive`, `great-work`, `glitchcore`
+   - `data-collection`: one of `fine-art`, `lore-panels`, `clips`, `archive`, `great-work`, `glitchcore`; use the matching display name in `.piece__collection` (see Collections table)
    - `data-width` / `data-height`: natural pixel dimensions of the **lightbox media** (the image, or the video for clips)
    - `data-media="image"` or `data-media="video"`
    - Visible title (`.piece__trigger`), collection label (`.piece__collection`), `<time>` text and `datetime`, caption (`.piece__caption`), source line (`.piece__source`)
@@ -61,13 +76,15 @@ Pieces live directly in `index.html` inside `<div class="gallery" id="gallery">`
    - `data-poster="assets/img/<poster>.webp"`
    - Keep the `.piece__play` badge, and update its duration text and the source line.
 4. **New collection only:** add a `<button class="chip" type="button" data-filter="<slug>" aria-pressed="false">Label</button>` to `.chips` and add the slug → label pair to `COLLECTION_LABELS` at the top of `app.js`.
-5. **Verify:** serve locally, check that the card renders without clipping, the filter shows the right count, and the lightbox opens with prev/next and (for clips) working video controls.
+5. **Verify:** serve locally, check that the card renders without clipping, the filter shows the right count, and the lightbox opens with prev/next and (for Moving Pictures) working video controls.
 
 The gallery count and status line update automatically from the number of `.piece` elements. The "Latest" nav link and the hero "Latest piece" button point at `piece-002`; update those (plus the hero figure, `data-open-piece`, and Open Graph copy) when a new piece becomes the latest.
 
-### Great Work daily panels
+### The Great Work daily panels
 
 `import/great-work.json` holds the 55 chronological daily panels (No. 016–070), dated Nov 6 to Dec 29 2026. Original JPGs were moved to `import/originals/` (gitignored); the deployed copies in `assets/img/great-work/` are WebP, max width 900px, quality 80. `import/x-media.json` is local import working data and is gitignored — never commit it or `import/originals/`.
+
+When **The Great Work** is selected, `app.js` reveals `#great-work-note` and the 11 `.great-work-act` group headers (`data-great-work-act`) inside `#gallery`. Headers are derived from the panel titles: Nigredo, Albedo, Citrinitas, Rubedo within Acts I–III, with their No. ranges. Cards remain in No. 016–070 order. Group headers are not `.piece` elements, so the count (55) and lightbox sequence (arrow keys wrap 016 ↔ 070) still come only from the cards; headers stay hidden in All and every other filter. If you add a panel that starts a new stage run, copy the nearest header element before that first card and update its stage, act, and No. range.
 
 ### Glitchcore posters
 
@@ -76,7 +93,8 @@ The gallery count and status line update automatically from the number of `.piec
 ## Behavior notes
 
 - **Lightbox:** native `<dialog>` with `showModal()`, `Esc` to close, `←` / `→` to browse the currently filtered pieces, visible close and prev/next buttons. Arrow keys are left to the video element while its controls are focused so seeking still works.
-- **Filtering:** chips set `aria-pressed`; hidden cards use the `hidden` attribute and drop out of the tab order and the lightbox sequence.
+- **Filtering:** chips set `aria-pressed`; hidden cards use the `hidden` attribute and drop out of the tab order and the lightbox sequence. Great Work group headers and the reading-mode note are displayed only for `data-filter="great-work"` and do not affect visible counts.
+- **Mint footer:** the $MDINU mint address and copy button appear only in the footer; there is no buy CTA, price copy, or purchase funnel elsewhere on the page.
 - **Clipboard:** the mint copy button uses `navigator.clipboard` on secure contexts and falls back to a temporary textarea.
 - **Accessibility:** skip link, descriptive alt text, visible `:focus-visible` rings, semantic landmarks, and `prefers-reduced-motion` handling.
 - **No JS:** all pieces remain readable in the HTML; card titles link directly to the media files.

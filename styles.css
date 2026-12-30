@@ -641,12 +641,8 @@ figure {
   color: var(--ink);
 }
 
-.section-head__lede {
+.section-head h2:last-child {
   margin-bottom: 0;
-  font-size: 1rem;
-  line-height: 1.68;
-  color: var(--ink-soft);
-  text-wrap: pretty;
 }
 
 .filter-bar {
@@ -701,6 +697,79 @@ figure {
   font-family: var(--sans);
   font-size: 0.68rem;
   letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* The Great Work reading mode */
+
+.great-work-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin: 0 0 22px;
+  padding: 11px 16px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  background: linear-gradient(90deg, rgba(141, 92, 246, 0.13), rgba(201, 163, 92, 0.05));
+  border-left: 2px solid var(--gold);
+  box-shadow: inset 0 0 0 1px rgba(201, 163, 92, 0.12);
+}
+
+.great-work-note__label {
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.great-work-act {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 4px 0 0;
+  padding: 0 2px 10px;
+  border-bottom: 1px solid rgba(201, 163, 92, 0.22);
+}
+
+.great-work-act:first-child {
+  margin-top: 0;
+}
+
+.great-work-act__stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--gold-bright);
+}
+
+.great-work-act__stage::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: var(--violet);
+  transform: rotate(45deg);
+  box-shadow: 0 0 12px rgba(141, 92, 246, 0.65);
+}
+
+.great-work-act__meta {
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
@@ -1660,6 +1729,15 @@ html.has-lightbox body {
     padding: 8px 13px;
     font-size: 0.64rem;
     letter-spacing: 0.11em;
+  }
+
+  .great-work-note {
+    padding: 10px 13px;
+    font-size: 0.88rem;
+  }
+
+  .great-work-act {
+    gap: 3px 12px;
   }
 
   .lore__item {

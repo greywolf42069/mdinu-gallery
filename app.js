@@ -4,11 +4,11 @@
   'use strict';
 
   const COLLECTION_LABELS = {
-    'fine-art': 'Fine Art',
+    'fine-art': 'Fine Art Takeovers',
     'lore-panels': 'Lore Panels',
-    clips: 'Clips',
-    archive: 'Archive',
-    'great-work': 'Great Work',
+    clips: 'Moving Pictures',
+    archive: 'The Archive',
+    'great-work': 'The Great Work',
     glitchcore: 'Glitchcore',
   };
 
@@ -19,14 +19,21 @@
   const pieces = Array.from(document.querySelectorAll('#gallery .piece'));
   const chips = Array.from(document.querySelectorAll('[data-filter]'));
   const countEl = document.getElementById('gallery-count');
+  const greatWorkGroups = Array.from(document.querySelectorAll('[data-great-work-act]'));
+  const greatWorkNote = document.getElementById('great-work-note');
 
   function applyFilter(filter) {
+    const showGreatWorkMode = filter === 'great-work';
     let visibleCount = 0;
     pieces.forEach((piece) => {
       const show = filter === 'all' || piece.dataset.collection === filter;
       piece.hidden = !show;
       if (show) visibleCount += 1;
     });
+    greatWorkGroups.forEach((group) => {
+      group.hidden = !showGreatWorkMode;
+    });
+    if (greatWorkNote) greatWorkNote.hidden = !showGreatWorkMode;
     chips.forEach((chip) => {
       chip.setAttribute('aria-pressed', String(chip.dataset.filter === filter));
     });
