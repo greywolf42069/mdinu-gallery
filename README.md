@@ -24,7 +24,7 @@ Internal `data-collection` slugs stay stable; visible display names live in the 
 
 | Slug | Display name | Pieces |
 | --- | --- | --- |
-| `fine-art` | Fine Art Takeovers | 3 (Nos. 001–002, 078) |
+| `fine-art` | Fine Art Takeovers | 4 (Nos. 001–002, 078, 080) |
 | `lore-panels` | Lore Panels | 7 (Nos. 003–009) |
 | `clips` | Moving Pictures | 4 (Nos. 012–015) |
 | `archive` | The Archive | 2 (Nos. 010–011) |
