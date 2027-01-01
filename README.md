@@ -13,10 +13,10 @@ No framework, no build step, no external fonts, scripts, or CDNs. Everything is 
 | `app.js` | Collection filtering with live count and Great Work reading groups, lightbox (images + video, keyboard, prev/next), copy-mint button. |
 | `CNAME` | Custom domain for GitHub Pages (`mdinu.modelnet.one`). |
 | `.nojekyll` | Tells GitHub Pages to serve the files as-is, without Jekyll processing. |
-| `assets/img/` | Gallery artwork, Moving Pictures posters, The Great Work daily panel WebPs (`assets/img/great-work/`), Glitchcore poster WebPs (`assets/img/glitchcore/`), and the Dinu portrait (`dinu-official.jpg`). |
+| `assets/img/` | Gallery artwork, Moving Pictures posters, The Great Work daily panel WebPs (`assets/img/great-work/`), Glitchcore poster WebPs (`assets/img/glitchcore/`), Lore Panels WebPs (`assets/img/lore/`), and the Dinu portrait (`dinu-official.jpg`). |
 | `assets/video/` | H.264 MP4 clips used by the lightbox. |
-| `import/great-work.json` | Source metadata for the 57 dated The Great Work panels (Nos. 016–070 and 077–079): titles, captions, dates, files, and X source URLs. |
-| `import/glitchcore.json` | Source metadata for the 6 chromatic Glitchcore posters (No. 071–076, Dec 24–28 2026): cleaned titles, full tweet captions, dates, files, and X source URLs. |
+| `import/great-work.json` | Source metadata for the 58 dated The Great Work panels (Nos. 016–070, 077–079, 083): titles, captions, dates, files, and X source URLs. |
+| `import/glitchcore.json` | Source metadata for the 7 chromatic Glitchcore posters (Nos. 071–076, 081; Dec 24–29 2026): cleaned titles, full tweet captions, dates, files, and X source URLs. |
 
 ## Collections
 
@@ -25,11 +25,11 @@ Internal `data-collection` slugs stay stable; visible display names live in the 
 | Slug | Display name | Pieces |
 | --- | --- | --- |
 | `fine-art` | Fine Art Takeovers | 4 (Nos. 001–002, 078, 080) |
-| `lore-panels` | Lore Panels | 7 (Nos. 003–009) |
+| `lore-panels` | Lore Panels | 8 (Nos. 003–009, 082) |
 | `clips` | Moving Pictures | 4 (Nos. 012–015) |
 | `archive` | The Archive | 2 (Nos. 010–011) |
-| `great-work` | The Great Work | 57 (Nos. 016–070, 077–079) |
-| `glitchcore` | Glitchcore | 6 (Nos. 071–076) |
+| `great-work` | The Great Work | 58 (Nos. 016–070, 077–079, 083) |
+| `glitchcore` | Glitchcore | 7 (Nos. 071–076, 081) |
 
 The hero intro is fixed copy: "A private collection of paintings, moving pictures and recovered fragments from the world of Dinu. All hung under one eclipse." The About note (`.about__note-title`) is titled **The Salon**.
 
@@ -58,7 +58,7 @@ The site also works on any static host (Netlify, Cloudflare Pages, S3 + CloudFro
 Pieces live directly in `index.html` inside `<div class="gallery" id="gallery">`. The filter, visible count, and lightbox all read from the markup, so adding a card is the only required change.
 
 1. **Add the media.**
-   - Image: put a WebP (or other browser-supported image) in `assets/img/`. The Great Work daily panel WebPs live in `assets/img/great-work/`; Glitchcore poster WebPs live in `assets/img/glitchcore/`.
+   - Image: put a WebP (or other browser-supported image) in `assets/img/`. The Great Work daily panel WebPs live in `assets/img/great-work/`; Glitchcore poster WebPs live in `assets/img/glitchcore/`; Lore Panel WebPs live in `assets/img/lore/`.
    - Video: put an H.264 `.mp4` in `assets/video/` and a poster image in `assets/img/`. Keep the poster's aspect ratio close to the video's.
 2. **Copy an existing `<article class="piece">`** block and paste it after the last one. Update:
    - `id="piece-077"` (next number; used by anchors and the lightbox)
@@ -82,13 +82,13 @@ The gallery count and status line update automatically from the number of `.piec
 
 ### The Great Work daily panels
 
-`import/great-work.json` holds the 57 chronological daily panels (Nos. 016–070 and 077–079), dated Nov 6 to Dec 31 2026. Original JPGs were moved to `import/originals/` (gitignored); the deployed copies in `assets/img/great-work/` are WebP, max width 900px, quality 80. `import/x-media.json` is local import working data and is gitignored — never commit it or `import/originals/`.
+`import/great-work.json` holds the 58 chronological daily panels (Nos. 016–070, 077–079, 083), dated Nov 6 2026 to Jan 1 2027. Original JPGs were moved to `import/originals/` (gitignored); the deployed copies in `assets/img/great-work/` are WebP, max width 900px, quality 80. `import/x-media.json` is local import working data and is gitignored — never commit it or `import/originals/`.
 
-When **The Great Work** is selected, `app.js` reveals `#great-work-note` and the 11 `.great-work-act` group headers (`data-great-work-act`) inside `#gallery`. Headers are derived from the panel titles: Nigredo, Albedo, Citrinitas, Rubedo within Acts I–III, with their No. ranges. Cards remain in chronological order, Nos. 016–070 then 077–079. Group headers are not `.piece` elements, so the count (57) and lightbox sequence (arrow keys wrap 016 ↔ 079) still come only from the cards; headers stay hidden in All and every other filter. If you add a panel that starts a new stage run, copy the nearest header element before that first card and update its stage, act, and No. range.
+When **The Great Work** is selected, `app.js` reveals `#great-work-note` and the 12 `.great-work-act` group headers (`data-great-work-act`) inside `#gallery`. Headers are derived from the panel titles: Nigredo, Albedo, Citrinitas, Rubedo within Acts I–III, with their No. ranges. Cards remain in chronological order, Nos. 016–070, 077–079 and 083. Group headers are not `.piece` elements, so the count (58) and lightbox sequence (arrow keys wrap 016 ↔ 083) still come only from the cards; headers stay hidden in All and every other filter. If you add a panel that starts a new stage run, copy the nearest header element before that first card and update its stage, act, and No. range.
 
 ### Glitchcore posters
 
-`import/glitchcore.json` holds the 6 chronological Glitchcore posters (No. 071–076), dated Dec 24–28 2026. Titles use the Chinese line with emoji removed; captions preserve the full tweet text, including emoji and blank lines. Original JPGs live in `import/originals/glitchcore/` (gitignored); the deployed copies in `assets/img/glitchcore/` are WebP, max width 900px, quality 80. `.beacon-publish.json` and `import/x-media.json` are local state and gitignored — never commit them.
+`import/glitchcore.json` holds the 7 chronological Glitchcore posters (Nos. 071–076, 081), dated Dec 24–29 2026. Titles for Nos. 071–076 use the Chinese line with emoji removed; No. 081 keeps its English title. Captions preserve the full tweet text, including emoji, line breaks, and blank lines. Original JPGs live in `import/originals/glitchcore/` (Nos. 071–076) and `import/originals/` (No. 081), both gitignored; the deployed copies in `assets/img/glitchcore/` are WebP, max width 900px, quality 80. `.beacon-publish.json` and `import/x-media.json` are local state and gitignored — never commit them.
 
 ## Behavior notes
 
